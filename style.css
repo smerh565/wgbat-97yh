@@ -1,0 +1,180 @@
+/* ===== ملف CSS الخارجي - مطعم الوجبات الصحية ===== */
+
+/* إعدادات عامة */
+body {
+    text-align: right;
+    font-family: Georgia, serif;
+    background-color: #f9f5f0;
+    color: #2c2c2c;
+    margin: 0;
+    padding: 0;
+}
+
+/* الرأس */
+#header {
+    background-color: #2d6a4f;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+}
+
+#header h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 0;
+}
+
+#header p {
+    font-size: 16px;
+    font-style: italic;
+    margin: 5px 0 0 0;
+}
+
+/* شريط التنقل */
+#navbar {
+    background-color: #1b4332;
+    text-align: center;
+    padding: 10px 0;
+}
+
+#navbar a {
+    color: #d8f3dc;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 8px 16px;
+    display: inline-block;
+}
+
+#navbar a:hover {
+    background-color: #52b788;
+    color: #ffffff;
+}
+
+/* المحتوى الرئيسي */
+#main-content {
+    width: 85%;
+    margin: 30px auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border: 2px solid #b7e4c7;
+}
+
+/* العناوين */
+h1 { font-size: 32px; color: #1b4332; }
+h2 { font-size: 26px; color: #2d6a4f; }
+h3 { font-size: 20px; color: #40916c; }
+
+/* الصور */
+.img-float-right {
+    float: right;
+    margin: 0 0 15px 20px;
+    border: 3px solid #52b788;
+}
+
+.img-float-left {
+    float: left;
+    margin: 0 20px 15px 0;
+    border: 3px solid #52b788;
+}
+
+/* الجداول */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px 0;
+}
+
+table caption {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1b4332;
+    margin-bottom: 10px;
+}
+
+th {
+    background-color: #2d6a4f;
+    color: #ffffff;
+    font-size: 15px;
+    padding: 10px;
+}
+
+td {
+    background-color: #f0faf5;
+    font-size: 14px;
+    padding: 8px;
+    text-align: center;
+}
+
+/* النماذج */
+.form-container {
+    background-color: #f0faf5;
+    padding: 25px;
+    border: 1px solid #b7e4c7;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    color: #1b4332;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 95%;
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #52b788;
+    background-color: #ffffff;
+}
+
+.btn-submit {
+    background-color: #2d6a4f;
+    color: #ffffff;
+    padding: 10px 30px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-reset {
+    background-color: #74c69d;
+    color: #1b4332;
+    padding: 10px 30px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* القوائم */
+ul, ol {
+    font-size: 15px;
+    line-height: 1.9;
+    padding-right: 25px;
+}
+
+/* الذيل */
+#footer {
+    background-color: #1b4332;
+    color: #d8f3dc;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    margin-top: 30px;
+}
+
+/* تنظيف الفلوت */
+.clearfix::after {
+    content: "";
+    display: block;
+    clear: both;
+}

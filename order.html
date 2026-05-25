@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>نموذج طلب التوصيل - مطعم الوجبات الصحية</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style type="text/css">
+        .order-header {
+            text-align: center;
+            background-color: #d8f3dc;
+            padding: 20px;
+            border-bottom: 3px solid #52b788;
+        }
+        .form-section-title {
+            background-color: #2d6a4f;
+            color: white;
+            padding: 8px 15px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .radio-group, .checkbox-group {
+            margin: 8px 0;
+        }
+        .radio-group label, .checkbox-group label {
+            margin-right: 8px;
+            font-weight: normal;
+            color: #2c2c2c;
+        }
+        .required-note {
+            color: #cc0000;
+            font-size: 13px;
+        }
+        .success-msg {
+            background-color: #b7e4c7;
+            border: 2px solid #52b788;
+            padding: 15px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body dir="rtl">
+
+    <!-- الرأس -->
+    <div id="header">
+        <h1>🥗 مطعم الوجبات الصحية</h1>
+        <p><em>Smart Healthy Food - أكل صحي، حياة سعيدة</em></p>
+    </div>
+
+    <!-- شريط التنقل -->
+    <div id="navbar">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">من نحن</a>
+        <a href="nutrition.html">القيم الغذائية</a>
+        <a href="menu.html">قائمة الطعام</a>
+        <a href="order.html">اطلب الآن</a>
+        <a href="calculator.html">حاسبة السعر</a>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div id="main-content">
+
+        <div class="order-header">
+            <h2>🛒 نموذج طلب التوصيل</h2>
+            <p>أكمل بياناتك وسنوصل طلبك في أقل من 45 دقيقة!</p>
+        </div>
+
+        <br>
+        <p class="required-note">* الحقول التي تحتوي على نجمة إلزامية</p>
+
+        <!-- ===== نموذج الطلب الكامل ===== -->
+        <form action="thankyou.html" method="post" class="form-container">
+
+            <!-- قسم 1: البيانات الشخصية -->
+            <div class="form-section-title">👤 البيانات الشخصية</div>
+
+            <div class="form-group">
+                <label>الاسم الكامل *</label>
+                <input type="text"
+                       name="fullname"
+                       placeholder="أدخل اسمك الكامل"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>البريد الإلكتروني *</label>
+                <input type="email"
+                       name="email"
+                       placeholder="example@email.com"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>رقم الجوال *</label>
+                <input type="number"
+                       name="phone"
+                       placeholder="05XXXXXXXX"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>كلمة مرور الحساب</label>
+                <input type="password"
+                       name="password"
+                       placeholder="أنشئ كلمة مرور لمتابعة طلبك">
+            </div>
+
+            <!-- قسم 2: تفاصيل الطلب -->
+            <div class="form-section-title">🍽️ تفاصيل الطلب</div>
+
+            <div class="form-group">
+                <label>اختر الوجبة الرئيسية *</label>
+                <select name="meal" required>
+                    <option value="">-- اختر وجبة --</option>
+                    <option value="salad_chicken">سلطة الدجاج الشوي - 45 ريال</option>
+                    <option value="grilled_chicken">صدر الدجاج المشوي - 55 ريال</option>
+                    <option value="salmon">سمك السلمون المشوي - 75 ريال</option>
+                    <option value="quinoa">وجبة الكينوا بالخضار - 40 ريال</option>
+                    <option value="steak">ستيك اللحم قليل الدهن - 85 ريال</option>
+                    <option value="pasta">باستا القمح الكامل - 50 ريال</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>اختر المشروب</label>
+                <select name="drink">
+                    <option value="">-- اختر مشروباً (اختياري) --</option>
+                    <option value="avocado_juice">عصير الأفوكادو - 22 ريال</option>
+                    <option value="berry_smoothie">سموذي التوت - 20 ريال</option>
+                    <option value="green_juice">عصير الخضار الأخضر - 18 ريال</option>
+                    <option value="coconut_water">ماء جوز الهند - 15 ريال</option>
+                    <option value="kefir">لبن الكفير - 16 ريال</option>
+                </select>
+            </div>
+
+            <!-- حجم الوجبة - أزرار radio -->
+            <div class="form-group">
+                <label>حجم الوجبة *</label>
+                <div class="radio-group">
+                    <input type="radio" name="size" value="small" required>
+                    <label>صغير (S) - خصم 10%</label>
+                </div>
+                <div class="radio-group">
+                    <input type="radio" name="size" value="medium" checked>
+                    <label>وسط (M) - الحجم الاعتيادي</label>
+                </div>
+                <div class="radio-group">
+                    <input type="radio" name="size" value="large">
+                    <label>كبير (L) - إضافة 15 ريال</label>
+                </div>
+                <div class="radio-group">
+                    <input type="radio" name="size" value="xlarge">
+                    <label>كبير جداً (XL) - إضافة 25 ريال</label>
+                </div>
+            </div>
+
+            <!-- الإضافات الاختيارية - checkbox -->
+            <div class="form-group">
+                <label>الإضافات الاختيارية</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" name="extras" value="bread">
+                    <label>خبز قمح كامل - 5 ريال</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" name="extras" value="sauce">
+                    <label>صلصة إضافية - 3 ريال</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" name="extras" value="salad">
+                    <label>سلطة جانبية - 8 ريال</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" name="extras" value="dessert">
+                    <label>حلوى صحية - 12 ريال</label>
+                </div>
+            </div>
+
+            <!-- قسم 3: عنوان التوصيل -->
+            <div class="form-section-title">📍 عنوان التوصيل</div>
+
+            <div class="form-group">
+                <label>المدينة *</label>
+                <select name="city" required>
+                    <option value="">-- اختر الحي --</option>
+                    <option value="riyadh">طويق</option>
+                    <option value="jeddah">العليا</option>
+                    <option value="mecca">الياسمين</option>
+                    <option value="medina">الملز</option>
+                    <option value="dammam">محافظه لبن</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>عنوان التوصيل التفصيلي *</label>
+                <input type="text"
+                       name="address"
+                       placeholder=" الشارع، رقم المبنى"
+                       required>
+            </div>
+
+            <!-- طريقة الدفع - radio -->
+            <div class="form-group">
+                <label>طريقة الدفع *</label>
+                <div class="radio-group">
+                    <input type="radio" name="payment" value="cash" checked required>
+                    <label>نقداً عند الاستلام</label>
+                </div>
+                <div class="radio-group">
+                    <input type="radio" name="payment" value="card">
+                    <label>بطاقة بنكية</label>
+                </div>
+                <div class="radio-group">
+                    <input type="radio" name="payment" value="stcpay">
+                    <label>STC Pay</label>
+                </div>
+                <div class="radio-group">
+                    <input type="radio" name="payment" value="apple">
+                    <label>Apple Pay</label>
+                </div>
+            </div>
+
+            <!-- قسم 4: طلبات خاصة -->
+            <div class="form-section-title">📝 طلبات خاصة وملاحظات</div>
+
+            <div class="form-group">
+                <label>طلبات خاصة أو حساسية غذائية</label>
+                <textarea name="special_requests"
+                          rows="5"
+                          cols="60"
+                          placeholder="مثال: بدون بصل، حساسية من المكسرات، وجبة للأطفال، تغليف مستقل..."></textarea>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" name="terms" value="agreed" required>
+                <label>أوافق على <a href="#" style="color:#2d6a4f;">شروط وأحكام</a> الطلب والتوصيل *</label>
+            </div>
+
+            <br>
+
+            <!-- أزرار الإرسال وإعادة التعيين -->
+            <div style="text-align: center; margin-top: 20px;">
+                <input type="reset"
+                       value="🔄 إعادة تعيين"
+                       class="btn-reset">
+
+                <input type="submit"
+                       value="✅ إرسال الطلب"
+                       class="btn-submit">
+            </div>
+
+        </form>
+
+        <!-- رسالة تأكيد JavaScript عند الإرسال -->
+        <script type="text/javascript">
+
+            // التحقق عند الإرسال
+            var submitBtn = document.querySelector("input[type='submit']");
+
+            if (submitBtn) {
+                submitBtn.onclick = function() {
+                    var name = document.querySelector("input[name='fullname']").value;
+                    var email = document.querySelector("input[name='email']").value;
+                    var phone = document.querySelector("input[name='phone']").value;
+                    var meal = document.querySelector("select[name='meal']").value;
+
+                    if (name == "" || email == "" || phone == "" || meal == "") {
+                        alert("⚠️ يرجى ملء جميع الحقول الإلزامية المشار إليها بنجمة (*)");
+                        return false;
+                    } else {
+                        var confirmed = confirm("✅ هل تريد تأكيد إرسال الطلب؟\n\nالاسم: " + name + "\nالوجبة: " + meal);
+                        if (confirmed == true) {
+                            alert("🎉 شكراً " + name + "! تم استلام طلبك بنجاح.\nسيتم التوصيل خلال 45 دقيقة.");
+                        } else {
+                            return false;
+                        }
+                    }
+                };
+            }
+
+        </script>
+
+    </div>
+
+    <!-- الذيل -->
+    <div id="footer">
+        <p>جميع الحقوق محفوظة &copy; 2025 - مطعم الوجبات الصحية - Smart Healthy Food</p>
+    </div>
+
+</body>
+</html>

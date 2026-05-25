@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>حاسبة السعر - مطعم الوجبات الصحية</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style type="text/css">
+        .calc-header {
+            text-align: center;
+            background-color: #d8f3dc;
+            padding: 20px;
+            border-bottom: 3px solid #52b788;
+        }
+        .calc-box {
+            background-color: #f0faf5;
+            border: 2px solid #52b788;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        .calc-row {
+            margin: 12px 0;
+            display: block;
+        }
+        .calc-row label {
+            display: inline-block;
+            width: 200px;
+            font-weight: bold;
+            color: #1b4332;
+        }
+        .calc-row select,
+        .calc-row input {
+            padding: 6px;
+            font-size: 14px;
+            border: 1px solid #52b788;
+            width: 220px;
+        }
+        .calc-btn {
+            background-color: #2d6a4f;
+            color: white;
+            padding: 12px 35px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 8px;
+        }
+        .calc-btn:hover {
+            background-color: #1b4332;
+        }
+        .result-box {
+            background-color: #1b4332;
+            color: white;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+        .result-box h3 {
+            color: #d8f3dc;
+            font-size: 22px;
+        }
+        .result-detail {
+            font-size: 16px;
+            margin: 5px 0;
+        }
+        .rating-box {
+            background-color: #d8f3dc;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: center;
+            border: 2px solid #52b788;
+        }
+        #welcome-msg {
+            background-color: #b7e4c7;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #52b788;
+            font-size: 18px;
+            color: #1b4332;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .price-tag {
+            font-size: 28px;
+            color: #95d5b2;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body dir="rtl">
+
+    <!-- ===== JavaScript: alert + prompt عند فتح الصفحة ===== -->
+    <script type="text/javascript">
+
+        // تنبيه ترحيبي عند فتح الصفحة
+        alert("🌿 أهلاً وسهلاً بك في حاسبة أسعار مطعم الوجبات الصحية!\n\nاحسب تكلفة وجبتك قبل الطلب بسهولة وشفافية.");
+
+        // طلب اسم المستخدم
+        var userName = prompt("يسعدنا معرفة اسمك! ما اسمك الكريم؟", "ضيفنا العزيز");
+
+        // التحقق من الاسم المُدخل
+        if (userName == null || userName == "") {
+            userName = "ضيفنا الكريم";
+        }
+
+    </script>
+
+    <!-- الرأس -->
+    <div id="header">
+        <h1>🥗 مطعم الوجبات الصحية</h1>
+        <p><em>Smart Healthy Food - أكل صحي، حياة سعيدة</em></p>
+    </div>
+
+    <!-- شريط التنقل -->
+    <div id="navbar">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">من نحن</a>
+        <a href="nutrition.html">القيم الغذائية</a>
+        <a href="menu.html">قائمة الطعام</a>
+        <a href="order.html">اطلب الآن</a>
+        <a href="calculator.html">حاسبة السعر</a>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div id="main-content">
+
+        <div class="calc-header">
+            <h2>🧮 حاسبة السعر والتقييم</h2>
+            <p>احسب تكلفة طلبك بدقة قبل الإرسال</p>
+        </div>
+
+        <br>
+
+        <!-- رسالة الترحيب الشخصية -->
+        <div id="welcome-msg">
+            <!-- تُملأ بـ JavaScript -->
+        </div>
+
+        <!-- ===== حاسبة السعر ===== -->
+        <div class="calc-box">
+            <h3 style="color:#1b4332; text-align:center;">💰 احسب تكلفة طلبك</h3>
+
+            <div class="calc-row">
+                <label>اختر الوجبة الرئيسية:</label>
+                <select id="meal-select">
+                    <option value="0">-- اختر وجبة --</option>
+                    <option value="45">سلطة الدجاج الشوي - 45 ريال</option>
+                    <option value="55">صدر الدجاج المشوي - 55 ريال</option>
+                    <option value="75">سمك السلمون المشوي - 75 ريال</option>
+                    <option value="40">وجبة الكينوا بالخضار - 40 ريال</option>
+                    <option value="85">ستيك اللحم قليل الدهن - 85 ريال</option>
+                    <option value="50">باستا القمح الكامل - 50 ريال</option>
+                </select>
+            </div>
+
+            <div class="calc-row">
+                <label>اختر المشروب:</label>
+                <select id="drink-select">
+                    <option value="0">-- بدون مشروب --</option>
+                    <option value="22">عصير الأفوكادو - 22 ريال</option>
+                    <option value="20">سموذي التوت - 20 ريال</option>
+                    <option value="18">عصير الخضار الأخضر - 18 ريال</option>
+                    <option value="15">ماء جوز الهند - 15 ريال</option>
+                    <option value="16">لبن الكفير - 16 ريال</option>
+                </select>
+            </div>
+
+            <div class="calc-row">
+                <label>عدد الأشخاص:</label>
+                <input type="number" id="persons-count" value="1" min="1" max="20">
+            </div>
+
+            <div class="calc-row">
+                <label>رسوم التوصيل:</label>
+                <select id="delivery-select">
+                    <option value="0">استلام من المطعم - مجاناً</option>
+                    <option value="15">توصيل عادي - 15 ريال</option>
+                    <option value="25">توصيل سريع - 25 ريال</option>
+                </select>
+            </div>
+
+            <div style="text-align:center; margin-top:20px;">
+                <button class="calc-btn" onclick="calculatePrice()">
+                    🧮 احسب التكلفة
+                </button>
+                <button class="calc-btn"
+                        style="background-color:#74c69d; color:#1b4332;"
+                        onclick="resetCalculator()">
+                    🔄 إعادة تعيين
+                </button>
+            </div>
+        </div>
+
+        <!-- نتيجة الحساب -->
+        <div id="result-box" class="result-box">
+            <h3>🧾 ملخص الطلب</h3>
+            <div id="result-details"></div>
+        </div>
+
+        <br>
+
+        <!-- قسم التقييم -->
+        <div class="rating-box">
+            <h3 style="color:#1b4332;">⭐ قيّم خدمتنا</h3>
+            <p>رأيك يهمنا ويساعدنا على التطوير المستمر</p>
+            <button class="calc-btn" onclick="rateService()">
+                ⭐ أعطنا تقييمك
+            </button>
+        </div>
+
+        <br>
+
+        <!-- قسم معلومات إضافية -->
+        <div style="background-color:#f0faf5; padding:20px; border:1px solid #b7e4c7;">
+            <h3 style="color:#2d6a4f;">💡 معلومات مفيدة</h3>
+            <p onmouseover="showTip(1)" style="cursor:pointer;">
+                🟢 <b>الطلبات فوق 100 ريال:</b> توصيل مجاني! (مرر الفأرة)
+            </p>
+            <p onmouseover="showTip(2)" style="cursor:pointer;">
+                🟡 <b>برنامج الولاء:</b> كل 10 طلبات = وجبة مجانية! (مرر الفأرة)
+            </p>
+            <p onmouseover="showTip(3)" style="cursor:pointer;">
+                🔵 <b>عروض اليوم:</b> خصم 20% على وجبات الكينوا (مرر الفأرة)
+            </p>
+            <p id="tip-display"
+               style="background-color:#b7e4c7; padding:10px; display:none; color:#1b4332; font-weight:bold;">
+            </p>
+        </div>
+
+    </div>
+
+    <!-- الذيل -->
+    <div id="footer">
+        <p>جميع الحقوق محفوظة &copy; 2025 - مطعم الوجبات الصحية - Smart Healthy Food</p>
+    </div>
+
+    <!-- ===== JavaScript الرئيسي ===== -->
+    <script type="text/javascript">
+
+        // عرض رسالة الترحيب الشخصية
+        var welcomeDiv = document.getElementById("welcome-msg");
+        welcomeDiv.innerHTML = "🌿 مرحباً بك يا <b>" + userName + "</b>! يسعدنا خدمتك في مطعم الوجبات الصحية.";
+
+
+        // ===== دالة حساب السعر (onclick) =====
+        function calculatePrice() {
+
+            // قراءة قيم الاختيارات
+            var mealSelect = document.getElementById("meal-select");
+            var drinkSelect = document.getElementById("drink-select");
+            var personsInput = document.getElementById("persons-count");
+            var deliverySelect = document.getElementById("delivery-select");
+
+            var mealPrice = parseInt(mealSelect.value);
+            var drinkPrice = parseInt(drinkSelect.value);
+            var persons = parseInt(personsInput.value);
+            var deliveryFee = parseInt(deliverySelect.value);
+
+            // التحقق من الاختيارات
+            if (mealPrice == 0) {
+                alert("⚠️ يرجى اختيار وجبة أولاً!");
+                return;
+            }
+
+            if (persons < 1 || persons > 20) {
+                alert("⚠️ عدد الأشخاص يجب أن يكون بين 1 و 20!");
+                return;
+            }
+
+            // الحساب
+            var subTotal = (mealPrice + drinkPrice) * persons;
+            var totalPrice = subTotal + deliveryFee;
+
+            // فحص التوصيل المجاني (if...else)
+            var deliveryMsg;
+            if (subTotal >= 100) {
+                deliveryFee = 0;
+                totalPrice = subTotal;
+                deliveryMsg = "مجاني (طلبك يتجاوز 100 ريال 🎉)";
+            } else {
+                deliveryMsg = deliveryFee + " ريال";
+            }
+
+            // تحديد مستوى الخصم
+            var discountMsg;
+            var discountAmount;
+            if (totalPrice >= 200) {
+                discountAmount = Math.round(totalPrice * 0.1);
+                totalPrice = totalPrice - discountAmount;
+                discountMsg = "خصم 10% (طلبك كبير!) - وفّرت " + discountAmount + " ريال";
+            } else if (totalPrice >= 100) {
+                discountAmount = Math.round(totalPrice * 0.05);
+                totalPrice = totalPrice - discountAmount;
+                discountMsg = "خصم 5% - وفّرت " + discountAmount + " ريال";
+            } else {
+                discountMsg = "لا يوجد خصم (اطلب أكثر للحصول على خصم!)";
+            }
+
+            // اسم الوجبة المختارة
+            var mealName = mealSelect.options[mealSelect.selectedIndex].text;
+            var drinkName;
+            if (drinkPrice == 0) {
+                drinkName = "لا يوجد";
+            } else {
+                drinkName = drinkSelect.options[drinkSelect.selectedIndex].text;
+            }
+
+            // بناء تفاصيل النتيجة
+            var details = "";
+            details += "<div class='result-detail'>👤 الاسم: <b>" + userName + "</b></div>";
+            details += "<div class='result-detail'>🍽️ الوجبة: <b>" + mealName + "</b></div>";
+            details += "<div class='result-detail'>🥤 المشروب: <b>" + drinkName + "</b></div>";
+            details += "<div class='result-detail'>👥 عدد الأشخاص: <b>" + persons + "</b></div>";
+            details += "<div class='result-detail'>🚚 رسوم التوصيل: <b>" + deliveryMsg + "</b></div>";
+            details += "<div class='result-detail'>🎁 الخصم: <b>" + discountMsg + "</b></div>";
+            details += "<hr style='border-color:#52b788;'>";
+            details += "<div class='price-tag'>💰 المجموع النهائي: " + totalPrice + " ريال</div>";
+
+            // عرض النتيجة
+            var resultBox = document.getElementById("result-box");
+            var resultDetails = document.getElementById("result-details");
+            resultDetails.innerHTML = details;
+            resultBox.style.display = "block";
+
+            // تأكيد الطلب
+            var goToOrder = confirm("✅ هل تريد الانتقال لصفحة الطلب الآن؟\nالمجموع: " + totalPrice + " ريال");
+            if (goToOrder == true) {
+                window.location.href = "order.html";
+            }
+        }
+
+
+        // ===== دالة إعادة التعيين =====
+        function resetCalculator() {
+            document.getElementById("meal-select").value = "0";
+            document.getElementById("drink-select").value = "0";
+            document.getElementById("persons-count").value = "1";
+            document.getElementById("delivery-select").value = "0";
+            document.getElementById("result-box").style.display = "none";
+        }
+
+
+        // ===== دالة التقييم (confirm + if...else) =====
+        function rateService() {
+
+            var rating = prompt("⭐ كيف تقيّم خدمتنا من 1 إلى 5؟\n(1 = ضعيف، 5 = ممتاز)", "5");
+
+            if (rating == null) {
+                // المستخدم ضغط إلغاء
+                return;
+            }
+
+            var ratingNum = parseInt(rating);
+
+            var ratingMsg;
+            if (ratingNum == 5) {
+                ratingMsg = "🌟 ممتاز! شكراً جزيلاً على تقييمك الرائع!";
+            } else if (ratingNum == 4) {
+                ratingMsg = "😊 جيد جداً! نسعى دائماً للوصول للكمال.";
+            } else if (ratingNum == 3) {
+                ratingMsg = "🙂 جيد! سنعمل على التحسين المستمر.";
+            } else if (ratingNum == 2) {
+                ratingMsg = "😕 مقبول. نأسف لعدم رضاك الكامل، سنتواصل معك.";
+            } else if (ratingNum == 1) {
+                ratingMsg = "😔 ضعيف. نعتذر جداً، سيتم التواصل معك لحل المشكلة.";
+            } else {
+                ratingMsg = "⚠️ يرجى إدخال رقم صحيح بين 1 و 5.";
+            }
+
+            var shareRating = confirm(ratingMsg + "\n\nهل تود مشاركة تجربتك على وسائل التواصل الاجتماعي؟");
+            if (shareRating == true) {
+                alert("🔗 شكراً! سيتم توجيهك لصفحة المشاركة.");
+            } else {
+                alert("شكراً يا " + userName + " على وقتك الثمين! 💚");
+            }
+        }
+
+
+        // ===== دالة عرض النصائح (onmouseover) =====
+        function showTip(tipNum) {
+            var tipDiv = document.getElementById("tip-display");
+            var tipText;
+
+            if (tipNum == 1) {
+                tipText = "💡 نصيحة: أضف مشروبك المفضل لطلبك وستصل للحد المجاني!";
+            } else if (tipNum == 2) {
+                tipText = "💡 سجّل في برنامجنا الآن واحصل على نقاط مضاعفة لأول 3 طلبات!";
+            } else {
+                tipText = "💡 عرض اليوم فقط: وجبة الكينوا بالخضار بخصم 20% - اطلب الآن!";
+            }
+
+            tipDiv.innerHTML = tipText;
+            tipDiv.style.display = "block";
+        }
+
+    </script>
+
+</body>
+</html>

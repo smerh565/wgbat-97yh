@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>قائمة الطعام - مطعم الوجبات الصحية</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style type="text/css">
+        .menu-intro {
+            text-align: center;
+            background-color: #d8f3dc;
+            padding: 20px;
+            border-bottom: 3px solid #52b788;
+        }
+        .category-badge {
+            display: inline-block;
+            background-color: #2d6a4f;
+            color: white;
+            padding: 4px 12px;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body dir="rtl">
+
+    <!-- الرأس -->
+    <div id="header">
+        <h1>🥗 مطعم الوجبات الصحية</h1>
+        <p><em>Smart Healthy Food - أكل صحي، حياة سعيدة</em></p>
+    </div>
+
+    <!-- شريط التنقل -->
+    <div id="navbar">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">من نحن</a>
+        <a href="nutrition.html">القيم الغذائية</a>
+        <a href="menu.html">قائمة الطعام</a>
+        <a href="order.html">اطلب الآن</a>
+        <a href="calculator.html">حاسبة السعر</a>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div id="main-content">
+
+        <div class="menu-intro">
+            <h2>🍽️ قائمة طعامنا الصحية الشهية</h2>
+            <p>اختر من تشكيلتنا الواسعة من الوجبات الصحية اللذيذة</p>
+        </div>
+
+        <br>
+
+        <!-- ===== JavaScript يولد قائمة الطعام تلقائياً ===== -->
+        <script type="text/javascript">
+
+            // ===== 1. حلقة for لتوليد الوجبات الرئيسية =====
+            document.write("<h2 style='color:#1b4332; background-color:#b7e4c7; padding:10px;'>🥘 الوجبات الرئيسية</h2>");
+
+            var mainMeals = new Array();
+            mainMeals[0] = "سلطة الدجاج الشوي";
+            mainMeals[1] = "صدر الدجاج المشوي بالأعشاب";
+            mainMeals[2] = "سمك السلمون المشوي";
+            mainMeals[3] = "وجبة الكينوا بالخضار المشكلة";
+            mainMeals[4] = "ستيك اللحم قليل الدهن";
+            mainMeals[5] = "باستا القمح الكامل بصلصة الطماطم";
+
+            var mainPrices = new Array();
+            mainPrices[0] = 45;
+            mainPrices[1] = 55;
+            mainPrices[2] = 75;
+            mainPrices[3] = 40;
+            mainPrices[4] = 85;
+            mainPrices[5] = 50;
+
+            var mainCals = new Array();
+            mainCals[0] = 350;
+            mainCals[1] = 420;
+            mainCals[2] = 400;
+            mainCals[3] = 320;
+            mainCals[4] = 550;
+            mainCals[5] = 480;
+
+            document.write("<table border='1' width='100%' style='border-collapse:collapse;'>");
+            document.write("<tr style='background-color:#2d6a4f; color:white;'>");
+            document.write("<th style='padding:10px;'>رقم الوجبة</th>");
+            document.write("<th style='padding:10px;'>اسم الوجبة</th>");
+            document.write("<th style='padding:10px;'>السعرات الحرارية</th>");
+            document.write("<th style='padding:10px;'>السعر (ريال)</th>");
+            document.write("</tr>");
+
+            for (var i = 0; i < mainMeals.length; i++) {
+                var rowColor;
+                if (i % 2 == 0) {
+                    rowColor = "#d8f3dc";
+                } else {
+                    rowColor = "#f0faf5";
+                }
+                document.write("<tr style='background-color:" + rowColor + ";'>");
+                document.write("<td style='padding:8px; text-align:center; font-weight:bold;'>" + (i + 1) + "</td>");
+                document.write("<td style='padding:8px; font-weight:bold;'>" + mainMeals[i] + "</td>");
+                document.write("<td style='padding:8px; text-align:center;'>" + mainCals[i] + " سعرة</td>");
+                document.write("<td style='padding:8px; text-align:center; color:#1b4332; font-weight:bold;'>" + mainPrices[i] + " ريال</td>");
+                document.write("</tr>");
+            }
+
+            document.write("</table>");
+            document.write("<br>");
+
+
+            // ===== 2. حلقة while لتوليد المشروبات الصحية =====
+            document.write("<h2 style='color:#1b4332; background-color:#b7e4c7; padding:10px;'>🥤 المشروبات الصحية</h2>");
+
+            var drinks = new Array();
+            drinks[0] = "عصير الأفوكادو الطازج";
+            drinks[1] = "سموذي التوت المشكل";
+            drinks[2] = "عصير الخضار الأخضر";
+            drinks[3] = "ماء جوز الهند الطبيعي";
+            drinks[4] = "لبن الكفير بالعسل";
+
+            var drinkPrices = new Array();
+            drinkPrices[0] = 22;
+            drinkPrices[1] = 20;
+            drinkPrices[2] = 18;
+            drinkPrices[3] = 15;
+            drinkPrices[4] = 16;
+
+            document.write("<table border='1' width='100%' style='border-collapse:collapse;'>");
+            document.write("<tr style='background-color:#2d6a4f; color:white;'>");
+            document.write("<th style='padding:10px;'>رقم المشروب</th>");
+            document.write("<th style='padding:10px;'>اسم المشروب</th>");
+            document.write("<th style='padding:10px;'>السعر (ريال)</th>");
+            document.write("</tr>");
+
+            var j = 0;
+            while (j < drinks.length) {
+                var rowBg;
+                if (j % 2 == 0) {
+                    rowBg = "#d8f3dc";
+                } else {
+                    rowBg = "#f0faf5";
+                }
+                document.write("<tr style='background-color:" + rowBg + ";'>");
+                document.write("<td style='padding:8px; text-align:center; font-weight:bold;'>" + (j + 1) + "</td>");
+                document.write("<td style='padding:8px;'>" + drinks[j] + "</td>");
+                document.write("<td style='padding:8px; text-align:center; color:#1b4332; font-weight:bold;'>" + drinkPrices[j] + " ريال</td>");
+                document.write("</tr>");
+                j = j + 1;
+            }
+
+            document.write("</table>");
+            document.write("<br>");
+
+
+            // ===== 3. حلقة for لتوليد قائمة المقبلات =====
+            document.write("<h2 style='color:#1b4332; background-color:#b7e4c7; padding:10px;'>🥗 المقبلات والسلطات</h2>");
+
+            var starters = new Array();
+            starters[0] = "سلطة سيزر بالدجاج";
+            starters[1] = "سلطة يونانية تقليدية";
+            starters[2] = "حساء العدس الأحمر";
+            starters[3] = "حمص بالطحينة والزيتون";
+            starters[4] = "تبولة بالبقدونس الطازج";
+
+            var starterPrices = new Array();
+            starterPrices[0] = 25;
+            starterPrices[1] = 28;
+            starterPrices[2] = 20;
+            starterPrices[3] = 18;
+            starterPrices[4] = 22;
+
+            document.write("<table border='1' width='100%' style='border-collapse:collapse;'>");
+            document.write("<tr style='background-color:#2d6a4f; color:white;'>");
+            document.write("<th style='padding:10px;'>الرقم</th>");
+            document.write("<th style='padding:10px;'>اسم الطبق</th>");
+            document.write("<th style='padding:10px;'>السعر (ريال)</th>");
+            document.write("</tr>");
+
+            for (var k = 0; k < starters.length; k++) {
+                var bg;
+                if (k % 2 == 0) {
+                    bg = "#d8f3dc";
+                } else {
+                    bg = "#f0faf5";
+                }
+                document.write("<tr style='background-color:" + bg + ";'>");
+                document.write("<td style='padding:8px; text-align:center; font-weight:bold;'>" + (k + 1) + "</td>");
+                document.write("<td style='padding:8px;'>" + starters[k] + "</td>");
+                document.write("<td style='padding:8px; text-align:center; color:#1b4332; font-weight:bold;'>" + starterPrices[k] + " ريال</td>");
+                document.write("</tr>");
+            }
+
+            document.write("</table>");
+            document.write("<br>");
+
+
+            // ===== 4. إحصائيات القائمة =====
+            var totalItems = mainMeals.length + drinks.length + starters.length;
+            document.write("<div style='background-color:#d8f3dc; padding:15px; border:2px solid #52b788; text-align:center;'>");
+            document.write("<h3 style='color:#1b4332;'>📊 إحصائيات القائمة</h3>");
+            document.write("<p><b>إجمالي عدد الأصناف المتاحة:</b> <big>" + totalItems + " صنفاً</big></p>");
+            document.write("<p>الوجبات الرئيسية: " + mainMeals.length);
+            document.write(" &nbsp;|&nbsp; المشروبات: " + drinks.length);
+            document.write(" &nbsp;|&nbsp; المقبلات: " + starters.length + "</p>");
+            document.write("</div>");
+
+        </script>
+
+        <br>
+        <p style="text-align:center;">
+            <a href="order.html" style="background-color:#2d6a4f; color:white; padding:10px 25px; text-decoration:none; font-weight:bold;">
+                🛒 اطلب الآن
+            </a>
+        </p>
+
+    </div>
+
+    <!-- الذيل -->
+    <div id="footer">
+        <p>جميع الحقوق محفوظة &copy; 2025 - مطعم الوجبات الصحية - Smart Healthy Food</p>
+    </div>
+
+</body>
+</html>
